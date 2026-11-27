@@ -48,4 +48,4 @@ print("\nThe tests have proved that the model is unable to distinguish between n
 " indicating that it does not effectively differentiate between them." \
 " Since tricky pairs contain subtle differences that may completely change" \
 " the meaning of the sentences, this limitation suggests that the model may" \
-" not be suitable for tasks requiring fine-grained semantic understanding." \)
+" not be suitable for tasks requiring fine-grained semantic understanding." )
