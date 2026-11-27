@@ -1,6 +1,6 @@
 import faiss
 from sentence_transformers import SentenceTransformer
-from tests.queries_semantic_search import texts
+from evals.queries_semantic_search import texts
 
 # Flatten into two aligned lists: the texts and the group of each text
 all_texts = []

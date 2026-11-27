@@ -19,10 +19,10 @@ None of that exists yet, apart from the two experiments below.
 
 The repo has two small prototypes, both using the `all-MiniLM-L6-v2` sentence embedding model. I picked it after trying three embedding models and comparing them on the same data.
 
-**`optistore/semantic_search.py`**
+**`experiments/semantic_search.py`**
 Embeds 20 short sentences in 5 groups (cloud costs, cold/archive storage, duplicate files, privacy and access, and a group of random everyday sentences as noise), puts them in a FAISS index, and runs 10 test queries against it. A few of the queries are deliberately off-topic (weather, baking a cake, quantum computing) to see what happens when nothing in the index should match.
 
-**`optistore/near_duplicate_test.py`**
+**`experiments/near_duplicate_test.py`**
 Takes 20 pairs of sentences in 4 categories (identical edit, paraphrase, tricky, unrelated) and prints the cosine similarity of each pair.
 
 ### What I found
@@ -39,17 +39,17 @@ I'm on Windows 11, so these are the PowerShell commands:
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python -m optistore.semantic_search
-python -m optistore.near_duplicate_test
+python -m experiments.semantic_search
+python -m experiments.near_duplicate_test
 ```
 
-Run them from the root of the repo, not from inside `optistore/`, because they import the sentence lists from `tests/`. The first run downloads the model, so it needs internet and takes a bit longer.
+Run them from the root of the repo, not from inside `experiments/`, because they import the sentence lists from `evals/`. The first run downloads the model, so it needs internet and takes a bit longer.
 
-This setup is temporary. In the next step I'm moving to a proper `uv` project and moving these scripts into an `experiments/` folder.
+This setup is temporary: the project is moving to `uv` and a proper package layout, and these scripts live in `experiments/` until they are rebuilt properly.
 
 ## Notes about the repo
 
-- The files in `tests/` are not pytest tests. They're just the data (sentences and pairs) the scripts use. I'll move them and write real tests later.
+- The files in `evals/` are not tests, just the data (sentences and pairs) the experiments use. Real tests will live in `tests/` once there is code to test.
 - I only write down numbers that I actually measured and can reproduce. Anything simulated will be labelled as simulated.
 
 ## License

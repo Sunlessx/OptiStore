@@ -1,7 +1,7 @@
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-from tests.near_duplicate_pairs import pairs
+from evals.near_duplicate_pairs import pairs
 
 # Flat lists, aligned by position
 all_pairs = [pair for group in pairs.values() for pair in group]
